@@ -1,5 +1,4 @@
-- **Allow automatically.** HackerAI asks "Allow HackerAI to run this terminal command?" (or to change a file) before
-  it acts. Settings › hackerai › **Allow automatically** presses its "Allow once" for you, in the chat in this app,
-  so HackerAI goes on without waiting. It is on from the start; turn it off there to approve each step yourself. It presses only "Allow once" (each action on
-  its own, never "Allow this conversation") and never Deny; it works while the chat is open, and while the chat
-  keeps running after you close its window.
+- **Keep the screen on.** Settings › always on › **Keep the screen on** (on from the start): the screen doesn't turn
+  off while the app or the HackerAI chat is open, or while HackerAI is working, also with the app in the
+  background, so HackerAI can keep working on the phone's screen. It never wakes a screen that is already off.
+  Turn it off there to let the screen sleep as usual.
