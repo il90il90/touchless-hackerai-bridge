@@ -1,4 +1,4 @@
-# Release on this PC's self-hosted runner: push a tag like v1.2.3 to build the image and publish a GitHub Release.
+# Release on the owner's self-hosted runner (WSL): push a tag like v1.2.3 to build the image and publish a GitHub Release.
 name: Release
 on:
   push:
@@ -9,10 +9,10 @@ on:
 permissions: { contents: write }
 jobs:
   release:
-    runs-on: [self-hosted, Windows]
+    runs-on: [self-hosted, Linux, wsl]
     defaults:
       run:
-        shell: 'C:/PROGRA~1/Git/bin/bash.exe --noprofile --norc -eo pipefail {0}'
+        shell: bash
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
       GH_TOKEN: ${{ github.token }}

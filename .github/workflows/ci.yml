@@ -1,4 +1,4 @@
-# CI on this PC's self-hosted runner. No pull_request trigger on purpose: the repo is public, and a fork's PR
+# CI on the owner's self-hosted runner (WSL). No pull_request trigger on purpose: the repo is public, and a fork's PR
 # would otherwise run its code on this computer.
 name: CI
 on:
@@ -10,10 +10,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: [self-hosted, Windows]
+    runs-on: [self-hosted, Linux, wsl]
     defaults:
       run:
-        shell: 'C:/PROGRA~1/Git/bin/bash.exe --noprofile --norc -eo pipefail {0}'
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Syntax-check the JS
