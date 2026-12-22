@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: [self-hosted, Linux, wsl]
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash

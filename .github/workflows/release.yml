@@ -9,7 +9,7 @@ on:
 permissions: { contents: write }
 jobs:
   release:
-    runs-on: [self-hosted, Linux, wsl]
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
