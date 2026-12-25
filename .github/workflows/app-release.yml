@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    runs-on: [self-hosted, Linux, wsl]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
