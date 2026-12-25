@@ -1,19 +1,19 @@
 # Publish a signed Touchless Bridge APK (the Android app) as app-v<versionCode>.
 #
-# The app is built and signed in il90il90/touchless (bridge-release.yml, on the PC runner, with the key kept there).
+# The app is built and signed in il90il90/touchless (bridge-release.yml, on the owner's laptop runner, with the key from its secrets).
 # That workflow publishes here with a personal token. When that token can't write to this repo, the signed APK stays
-# as that run's artifact, and this workflow publishes it from here with this repo's own token:
+# in ~/bridge-releases on that runner, and this workflow publishes it from here with this repo's own token:
 #   1. put touchless-bridge-<versionName>.apk, its .sha256 and notes.md (the release notes) in app-release/ on a
 #      branch of this repo;
 #   2. run this workflow with that branch and the APK's sha256;
 #   3. delete the branch.
 #
-# Nothing is published unless the file is the Bridge app, has the sha256 given, and is signed with the "Touchless
-# Bridge" certificate below. The app's updater installs the highest app-v<N> that is not a draft, so the release is a
+# Nothing is published unless the file is the Bridge app, has the sha256 given, and is signed with the
+# certificate below. The app's updater installs the highest app-v<N> that is not a draft, so the release is a
 # draft until both files are attached, and a published app-v<N> is never replaced.
 #
-# It runs on GitHub's machine, not on the PC runner: it needs the Android build-tools, and it only reads the
-# branch's files (no code from the branch runs). This repo is public, so that costs no Actions minutes.
+# It runs on the owner's laptop runner (wsl), started by hand only, and it only reads the branch's files (no code from
+# the branch runs).
 name: App release
 on:
   workflow_dispatch:
@@ -31,16 +31,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, wsl]
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TARGET: ${{ github.event.repository.default_branch }}
       EXPECTED_PACKAGE: com.il90.touchless.hackeraibridge
-      # The same value as EXPECTED_CERT_SHA256 in il90il90/touchless's bridge-release.yml (CN=Touchless Bridge, O=il90,
-      # C=IL; every Bridge from 1.1.22 / app-v24 on).
-      EXPECTED_CERT_SHA256: 8dd55bd7e68e00291ecdbec27059b2d17d2ff6d47a70ec9e2cb10e1e85928c8b
+      # The same value as EXPECTED_CERT_SHA256 in il90il90/touchless's bridge-release.yml (CN=HackerAI Bridge, O=il90,
+      # C=IL; every Bridge from 1.1.26 / app-v28 on). app-v24 to app-v27 were signed with 8dd55bd7…8c8b.
+      EXPECTED_CERT_SHA256: 640a0805af1700ee053f610ba44d825924878803243d167134bc15cbf0fba387
       WANT_SHA: ${{ inputs.sha256 }}
     steps:
       - name: Check out the branch with the APK
@@ -88,7 +88,7 @@ jobs:
           certs="$("$bt/apksigner" verify --print-certs "$src")"
           found="$(sed -n 's/^.*certificate SHA-256 digest: //p' <<< "$certs" | sort -u)"
           if [[ "$found" != "$EXPECTED_CERT_SHA256" ]]; then
-            echo "::error::signed with '$(tr '\n' ' ' <<< "$found")', not only the Touchless Bridge key; nothing is published."
+            echo "::error::signed with '$(tr '\n' ' ' <<< "$found")', not only the HackerAI Bridge key; nothing is published."
             exit 1
           fi
           {
