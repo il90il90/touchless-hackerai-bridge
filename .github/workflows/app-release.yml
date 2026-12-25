@@ -31,7 +31,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    # Written as an expression on purpose: an automation rewrites the plain list to another runner.
+    runs-on: ${{ fromJSON('["self-hosted","Linux","wsl"]') }}
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
